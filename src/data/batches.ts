@@ -70,6 +70,32 @@ const rawBatchesData: BatchRecipe[] = [
       { item: 'Moscato sangria wine', amount: '20 oz' },
     ],
   },
+  {
+    id: 'spf',
+    name: 'SPF',
+    category: 'Nonalcoholic',
+    yieldLabel: '30 oz batch',
+    shelfLifeDays: 3,
+    ingredients: [
+      { item: 'Water', amount: '20 oz' },
+      { item: 'spf syrup', amount: '6 oz' },
+      { item: 'lemonade concentrate', amount: '4 oz' },
+
+    ],
+  },
+  {
+    id: 'desert-pear',
+    name: 'Desert Pear',
+    category: 'Nonalcoholic',
+    yieldLabel: '30 oz batch',
+    shelfLifeDays: 3,
+    ingredients: [
+      { item: 'Water', amount: '20 oz' },
+      { item: 'desert pear syrup', amount: '6 oz' },
+      { item: 'lemonade concentrate', amount: '4 oz' },
+
+    ],
+  } 
 ];
 
 export const batchesData: BatchRecipe[] = [...rawBatchesData].sort((a, b) =>
