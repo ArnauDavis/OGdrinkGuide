@@ -8,9 +8,12 @@ interface CatalogViewProps {
   onSearchChange: (query: string) => void;
 }
 
+type SortOrder = 'asc' | 'desc';
+
 export default function CatalogView({ searchQuery, onSearchChange }: CatalogViewProps) {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [expandedRecipeId, setExpandedRecipeId] = useState<Recipe['id'] | null>(null);
+  const [sortOrder, setSortOrder] = useState<SortOrder>('asc');
 
   const recipes = recipesData as Recipe[];
 
@@ -20,11 +23,11 @@ export default function CatalogView({ searchQuery, onSearchChange }: CatalogView
   }, [recipes]);
 
   const filteredRecipes = useMemo(() => {
-    return recipes.filter((recipe) => {
+    const query = searchQuery.toLowerCase().trim();
+
+    const matches = recipes.filter((recipe) => {
       const matchesCategory =
         selectedCategory === 'All' || recipe.category === selectedCategory;
-
-      const query = searchQuery.toLowerCase().trim();
 
       if (!query) return matchesCategory;
 
@@ -36,10 +39,17 @@ export default function CatalogView({ searchQuery, onSearchChange }: CatalogView
 
       return matchesCategory && (matchesName || matchesTags || matchesIngredients);
     });
-  }, [recipes, searchQuery, selectedCategory]);
+
+    return sortOrder === 'desc' ? [...matches].reverse() : matches;
+  }, [recipes, searchQuery, selectedCategory, sortOrder]);
 
   const handleToggleRecipe = (recipeId: Recipe['id']) => {
     setExpandedRecipeId((currentId) => (currentId === recipeId ? null : recipeId));
+  };
+
+  const handleToggleSortOrder = () => {
+    setSortOrder((current) => (current === 'asc' ? 'desc' : 'asc'));
+    setExpandedRecipeId(null);
   };
 
   const handleBackToTop = () => {
@@ -100,7 +110,7 @@ export default function CatalogView({ searchQuery, onSearchChange }: CatalogView
         })}
       </div>
 
-      {/* Results Count */}
+      {/* Results Count & Sort Toggle */}
       <div className="flex items-center justify-between gap-3 border-b border-[var(--border-color)] pb-3">
         <p className="text-xs text-[var(--text-muted)]">
           Showing{' '}
@@ -110,19 +120,31 @@ export default function CatalogView({ searchQuery, onSearchChange }: CatalogView
           of {recipes.length} drink recipes
         </p>
 
-        {(searchQuery || selectedCategory !== 'All') && (
+        <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => {
-              onSearchChange('');
-              setSelectedCategory('All');
-              setExpandedRecipeId(null);
-            }}
-            className="shrink-0 text-xs font-semibold text-[var(--accent-color)] hover:underline"
+            onClick={handleToggleSortOrder}
+            aria-label={`Sort recipes ${sortOrder === 'asc' ? 'Z to A' : 'A to Z'}`}
+            className="shrink-0 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-1 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--gold-color)]"
           >
-            Clear filters
+            {sortOrder === 'asc' ? 'A → Z' : 'Z → A'}
           </button>
-        )}
+
+          {(searchQuery || selectedCategory !== 'All' || sortOrder !== 'asc') && (
+            <button
+              type="button"
+              onClick={() => {
+                onSearchChange('');
+                setSelectedCategory('All');
+                setSortOrder('asc');
+                setExpandedRecipeId(null);
+              }}
+              className="shrink-0 text-xs font-semibold text-[var(--accent-color)] hover:underline"
+            >
+              Clear filters
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Recipe Cards */}
