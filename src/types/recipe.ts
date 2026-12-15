@@ -6,7 +6,7 @@ export interface Ingredient {
 export interface Recipe {
   id: string;
   name: string;
-  category: string;
+  category: string[];
   glass: string;
   method: string;
   ingredients: Ingredient[];

@@ -6,7 +6,7 @@ export interface Ingredient {
 export interface Recipe {
   id: string;
   name: string;
-  category: string;
+  category: string[];
   glass: string;
   method: string;
   ingredients: Ingredient[];
@@ -21,7 +21,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "italian-rum-punch",
     "name": "Italian Rum Punch",
-    "category": "Cocktails",
+    "category": ["Cocktails"],
     "glass": "Specialty Glass",
     "method": "Spindle Mix",
     "ingredients": [
@@ -60,7 +60,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "sicilian-sunset",
     "name": "Sicilian Sunset",
-    "category": "Cocktails",
+    "category": ["Cocktails"],
     "glass": "Specialty Glass",
     "method": "Shaken",
     "ingredients": [
@@ -101,7 +101,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "blue-capri",
     "name": "Blue Capri",
-    "category": "Cocktails",
+    "category": ["Cocktails"],
     "glass": "Specialty Glass",
     "method": "Spindle Mix",
     "ingredients": [
@@ -141,7 +141,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "italian-margarita",
     "name": "Italian Margarita",
-    "category": "Margaritas",
+    "category": ["Margaritas"],
     "glass": "Margarita Glass",
     "method": "Spindle Mix",
     "ingredients": [
@@ -186,7 +186,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "og-old-fashioned",
     "name": "OG Old Fashioned",
-    "category": "Classics",
+    "category": ["Classics"],
     "glass": "Rocks Glass",
     "method": "Built in Glass",
     "ingredients": [
@@ -220,7 +220,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "pineapple-coconut-margarita",
     "name": "Pineapple Coconut Margarita",
-    "category": "Margaritas",
+    "category": ["Margaritas"],
     "glass": "Margarita Glass",
     "method": "Spindle Mix",
     "ingredients": [
@@ -265,7 +265,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "spiked-strawberry-lemonade",
     "name": "Spiked Strawberry Lemonade",
-    "category": "Cocktails",
+    "category": ["Cocktails"],
     "glass": "Collins Glass",
     "method": "Spindle Mix",
     "ingredients": [
@@ -305,7 +305,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "strawberry-limoncello",
     "name": "Strawberry Limoncello",
-    "category": "Cocktails",
+    "category": ["Cocktails"],
     "glass": "Margarita Glass",
     "method": "Shaken",
     "ingredients": [
@@ -349,7 +349,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "frozen-strawberry-mango-margarita",
     "name": "Frozen Strawberry Mango Margarita",
-    "category": "Frozen / Blended",
+    "category": ["Frozen / Blended", "Margaritas"],
     "glass": "Margarita Glass",
     "method": "Blended",
     "ingredients": [
@@ -394,7 +394,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "frozen-strawberry-margarita",
     "name": "Frozen Strawberry Margarita",
-    "category": "Frozen / Blended",
+    "category": ["Frozen / Blended"],
     "glass": "Margarita Glass",
     "method": "Blended",
     "ingredients": [
@@ -434,7 +434,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "bay-breeze",
     "name": "Bay Breeze",
-    "category": "Cocktails",
+    "category": ["Cocktails"],
     "glass": "Collins Glass",
     "method": "Built in Glass",
     "ingredients": [
@@ -468,7 +468,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "mimosa",
     "name": "Mimosa",
-    "category": "Wine / Wine-Based",
+    "category": ["Wine / Wine-Based"],
     "glass": "Champagne Glass",
     "method": "Built in Glass",
     "ingredients": [
@@ -496,7 +496,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "kamikaze",
     "name": "Kamikaze",
-    "category": "Shots / Martinis",
+    "category": ["Shots / Martinis"],
     "glass": "Rocks Glass",
     "method": "Shaken",
     "ingredients": [
@@ -531,7 +531,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "lemon-drop",
     "name": "Lemon Drop",
-    "category": "Shots / Martinis",
+    "category": ["Shots / Martinis"],
     "glass": "Martini Glass",
     "method": "Shaken",
     "ingredients": [
@@ -569,7 +569,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "long-island-iced-tea",
     "name": "Long Island Iced Tea",
-    "category": "Cocktails",
+    "category": ["Cocktails"],
     "glass": "Specialty Glass",
     "method": "Spindle Mix",
     "ingredients": [
@@ -618,7 +618,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "mai-tai",
     "name": "Mai-Tai",
-    "category": "Cocktails",
+    "category": ["Cocktails"],
     "glass": "Specialty Glass",
     "method": "Spindle Mix",
     "ingredients": [
@@ -666,7 +666,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "mojito",
     "name": "Mojito",
-    "category": "Cocktails",
+    "category": ["Cocktails"],
     "glass": "Specialty Glass",
     "method": "Spindle Mix",
     "ingredients": [
@@ -718,7 +718,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "pina-colada",
     "name": "Pina Colada",
-    "category": "Frozen / Blended",
+    "category": ["Frozen / Blended"],
     "glass": "Specialty Glass",
     "method": "Blended",
     "ingredients": [
@@ -754,7 +754,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "melon-sangria-pitcher",
     "name": "Melon Sangria Pitcher",
-    "category": "Pitchers / Sangria",
+    "category": ["Pitchers / Sangria"],
     "glass": "Pitcher & Side Glass",
     "method": "Pitcher Build",
     "ingredients": [
@@ -790,7 +790,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "berry-sangria-pitcher",
     "name": "Berry Sangria Pitcher",
-    "category": "Pitchers / Sangria",
+    "category": ["Pitchers / Sangria"],
     "glass": "Pitcher & Side Glass",
     "method": "Pitcher Build",
     "ingredients": [
@@ -826,7 +826,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "apple-sangria-pitcher",
     "name": "Apple Sangria Pitcher",
-    "category": "Pitchers / Sangria",
+    "category": ["Pitchers / Sangria"],
     "glass": "Pitcher & Side Glass",
     "method": "Pitcher Build",
     "ingredients": [
@@ -862,7 +862,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "peach-bellini",
     "name": "Peach Bellini",
-    "category": "Wine / Wine-Based",
+    "category": ["Wine / Wine-Based"],
     "glass": "Flute Glass",
     "method": "Built in Glass",
     "ingredients": [
@@ -894,7 +894,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "daiquiri",
     "name": "Daiquiri",
-    "category": "Cocktails",
+    "category": ["Cocktails"],
     "glass": "Specialty Glass",
     "method": "Spindle Mix",
     "ingredients": [
@@ -930,7 +930,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "cosmopolitan-martini",
     "name": "Cosmopolitan Martini",
-    "category": "Shots / Martinis",
+    "category": ["Shots / Martinis"],
     "glass": "Chilled Glass",
     "method": "Shaken",
     "ingredients": [
@@ -966,7 +966,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "espresso-martini",
     "name": "Espresso Martini",
-    "category": "Shots / Martinis",
+    "category": ["Shots / Martinis"],
     "glass": "Martini Glass",
     "method": "Shaken",
     "ingredients": [
@@ -1007,7 +1007,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "gin-martini",
     "name": "Gin Martini",
-    "category": "Shots / Martinis",
+    "category": ["Shots / Martinis"],
     "glass": "Martini Glass",
     "method": "Shaken",
     "ingredients": [
@@ -1040,7 +1040,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "vodka-martini",
     "name": "Vodka Martini",
-    "category": "Shots / Martinis",
+    "category": ["Shots / Martinis"],
     "glass": "Martini Glass",
     "method": "Shaken",
     "ingredients": [

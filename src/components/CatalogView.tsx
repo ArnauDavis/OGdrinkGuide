@@ -10,6 +10,15 @@ interface CatalogViewProps {
 
 type SortOrder = 'asc' | 'desc';
 
+const formatCategoryLabel = (raw: string) =>
+  raw
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+
 export default function CatalogView({ searchQuery, onSearchChange }: CatalogViewProps) {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [expandedRecipeId, setExpandedRecipeId] = useState<Recipe['id'] | null>(null);
@@ -18,29 +27,65 @@ export default function CatalogView({ searchQuery, onSearchChange }: CatalogView
   const recipes = recipesData as Recipe[];
 
   const categories = useMemo(() => {
-    const cats = recipes.map((recipe) => recipe.category);
-    return ['All', ...Array.from(new Set(cats))];
+    const uniqueNormalized = Array.from(
+      new Set(
+        recipes
+          .flatMap((r) => (Array.isArray(r.category) ? r.category : [r.category]))
+          .filter((cat): cat is string => typeof cat === 'string')
+          .map((cat) => cat.trim().toLowerCase())
+          .filter(Boolean)
+      )
+    );
+
+    return ['All', ...uniqueNormalized.map(formatCategoryLabel)];
   }, [recipes]);
 
   const filteredRecipes = useMemo(() => {
+    const normalizedSelected = selectedCategory.trim().toLowerCase();
     const query = searchQuery.toLowerCase().trim();
 
     const matches = recipes.filter((recipe) => {
+      const rawCategories = Array.isArray(recipe.category)
+        ? recipe.category
+        : recipe.category
+        ? [recipe.category]
+        : [];
+
+      const recipeCategories = rawCategories
+        .filter((c): c is string => typeof c === 'string')
+        .map((c) => c.trim().toLowerCase());
+
       const matchesCategory =
-        selectedCategory === 'All' || recipe.category === selectedCategory;
+        normalizedSelected === 'all' ||
+        recipeCategories.includes(normalizedSelected);
 
       if (!query) return matchesCategory;
 
       const matchesName = recipe.name.toLowerCase().includes(query);
-      const matchesTags = recipe.tags.some((tag) => tag.toLowerCase().includes(query));
-      const matchesIngredients = recipe.ingredients.some((ingredient) =>
-        ingredient.item.toLowerCase().includes(query)
+
+      const matchesCategorySearch = recipeCategories.some((cat) =>
+        cat.includes(query)
       );
 
-      return matchesCategory && (matchesName || matchesTags || matchesIngredients);
+      const matchesTags = (recipe.tags ?? []).some((tag) =>
+        tag.toLowerCase().includes(query)
+      );
+
+      const matchesIngredients = (recipe.ingredients ?? []).some((ing) =>
+        ing.item.toLowerCase().includes(query)
+      );
+
+      return (
+        matchesCategory &&
+        (matchesName ||
+          matchesCategorySearch ||
+          matchesTags ||
+          matchesIngredients)
+      );
     });
 
-    return sortOrder === 'desc' ? [...matches].reverse() : matches;
+    // recipesData is already sorted A -> Z in recipes.ts
+    return sortOrder === 'asc' ? matches : [...matches].reverse();
   }, [recipes, searchQuery, selectedCategory, sortOrder]);
 
   const handleToggleRecipe = (recipeId: Recipe['id']) => {
