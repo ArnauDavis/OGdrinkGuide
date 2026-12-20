@@ -1,3 +1,4 @@
+
 function parseFractionOrNumber(raw: string): number | null {
   const cleaned = raw.trim();
   if (!cleaned) return null;
@@ -19,13 +20,13 @@ function parseFractionOrNumber(raw: string): number | null {
     return den ? num / den : null;
   }
 
-  // Integer or decimal, e.g. "2" or "1.5"
+  // Integer or decimal
   const num = Number(cleaned);
   return Number.isFinite(num) ? num : null;
 }
 
 function formatOunces(value: number): string {
-  // Round to nearest 1/8 oz for clean bar measurements
+  // Round to nearest 1/8 oz
   const eighths = Math.round(value * 8);
   const whole = Math.floor(eighths / 8);
   const remEighths = eighths % 8;
@@ -43,14 +44,48 @@ function formatOunces(value: number): string {
   if (remEighths === 0) {
     return `${whole}`;
   }
-  return whole > 0 ? `${whole} ${fractionMap[remEighths]}` : fractionMap[remEighths];
+
+  return whole > 0
+    ? `${whole} ${fractionMap[remEighths]}`
+    : fractionMap[remEighths];
+}
+
+// Format countable units with singular/plural support
+function formatCount(value: number, unit: string): string {
+  const formatted = Number.isInteger(value)
+    ? String(value)
+    : value.toFixed(1);
+
+  const singularPlural: Record<string, [string, string]> = {
+    'level blue scoop': ['level blue scoop', 'level blue scoops'],
+    'spoonful': ['spoonful', 'spoonfuls'],
+    'mint leaf': ['mint leaf', 'mint leaves'],
+    'portion': ['portion', 'portions'],
+    'cherry': ['cherry', 'cherries'],
+    'strawberry': ['strawberry', 'strawberries'],
+    'lime wedge': ['lime wedge', 'lime wedges'],
+    'lemon wedge': ['lemon wedge', 'lemon wedges'],
+    'orange wedge': ['orange wedge', 'orange wedges'],
+  };
+
+  const forms = singularPlural[unit.toLowerCase()];
+  const plural = value === 1;
+
+  const displayUnit = forms
+    ? (plural ? forms[0] : forms[1])
+    : unit;
+
+  return `${formatted} ${displayUnit}`;
 }
 
 export function scaleAmount(amount: string, multiplier: number): string {
   if (multiplier === 1) return amount;
 
-  // Match leading number/fraction followed by "oz" (e.g., "1 1/2 oz", "Float 1 oz")
-  const ozMatch = amount.match(/^(.*?)(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)\s*oz\b(.*)$/i);
+  // Scale ounces, including prefixes like "Float 1 oz"
+  const ozMatch = amount.match(
+    /^(.*?)(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)\s*oz\b(.*)$/i
+  );
+
   if (ozMatch) {
     const prefix = ozMatch[1];
     const parsed = parseFractionOrNumber(ozMatch[2]);
@@ -62,12 +97,27 @@ export function scaleAmount(amount: string, multiplier: number): string {
     }
   }
 
-  // Optional: scale plain countable items like "8" mint leaves or "2" portions
+  // Scale countable units, e.g. "1 level blue scoop"
+  const unitMatch = amount.match(
+    /^(\d+(?:\.\d+)?|\d+\/\d+)\s+(.+)$/
+  );
+
+  if (unitMatch) {
+    const parsed = parseFractionOrNumber(unitMatch[1]);
+
+    if (parsed !== null) {
+      return formatCount(parsed * multiplier, unitMatch[2]);
+    }
+  }
+
+  // Scale standalone numbers, e.g. "8" mint leaves
   const countMatch = amount.match(/^(\d+(?:\.\d+)?)$/);
+
   if (countMatch) {
     const num = Number(countMatch[1]) * multiplier;
     return Number.isInteger(num) ? String(num) : num.toFixed(1);
   }
 
+  // Leave instructions such as "Topped" and "Top" unchanged
   return amount;
 }

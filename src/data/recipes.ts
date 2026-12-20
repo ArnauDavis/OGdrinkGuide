@@ -1069,6 +1069,78 @@ const unsortedRecipes: Recipe[] = [
       "Martini",
       "Classic"
     ]
+  },
+  {
+    "id": "strawberry-daiquiri",
+    "name": "Strawberry Daiquiri",
+    "category": ["Cocktails", "Frozen / Blended"],
+    "glass": "Specialty Glass",
+    "method": "Blended",
+    "ingredients": [
+      {
+        "amount": "4 oz",
+        "item": "Strawberry mix (frozen)"
+      },
+      {
+        "amount": "1 1/4 oz",
+        "item": "Castillo Rum"
+      },
+      {
+        "amount": "1 level blue scoop",
+        "item": "Ice"
+      }
+    ],
+    "procedure": [
+      "Add all ingredients into red blender",
+      "Blender button #2 for one drink or button #4 for two drinks",
+      "Pour mixture into glass"
+    ],
+    "garnish": [
+      "Whole strawberry",
+      "Black straw on the side"
+    ],
+    "tags": [
+      "Frozen",
+      "Blended",
+      "Fruit",
+      "Rum"
+    ]
+  },
+  {
+    "id": "frozen-peach-bellini",
+    "name": "Frozen Peach Bellini",
+    "category": ["Frozen / Blended", "Wine / Wine-Based"],
+    "glass": "Specialty Glass",
+    "method": "Blended",
+    "ingredients": [
+      {
+        "amount": "3 oz",
+        "item": "Peach mix (frozen)"
+      },
+      {
+        "amount": "3 oz",
+        "item": "Prosecco"
+      },
+      {
+        "amount": "1 level blue scoop",
+        "item": "Ice"
+      }
+    ],
+    "procedure": [
+      "Add all ingredients into red blender",
+      "Blender button #2 for one drink or button #4 for two drinks",
+      "Pour mixture into glass"
+    ],
+    "garnish": [
+      "Black straw on the side"
+    ],
+    "tags": [
+      "Frozen",
+      "Blended",
+      "Wine",
+      "Prosecco",
+      "Peach"
+    ]
   }
 ]
 
