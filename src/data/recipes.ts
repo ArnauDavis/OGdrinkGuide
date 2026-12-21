@@ -305,7 +305,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "strawberry-limoncello",
     "name": "Strawberry Limoncello",
-    "category": ["Cocktails"],
+    "category": ["Margaritas"],
     "glass": "Margarita Glass",
     "method": "Shaken",
     "ingredients": [
@@ -394,7 +394,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "frozen-strawberry-margarita",
     "name": "Frozen Strawberry Margarita",
-    "category": ["Frozen / Blended"],
+    "category": ["Frozen / Blended", "Margaritas"],
     "glass": "Margarita Glass",
     "method": "Blended",
     "ingredients": [
