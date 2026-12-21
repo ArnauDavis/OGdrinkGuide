@@ -54,11 +54,12 @@ export default function Footer() {
           sm:mb-7 sm:max-w-md sm:gap-3
         ">
 
+          {/* Personal Website */}
           <a
             href={WEBSITE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Visit Arnau's website, opens in a new tab"
+            aria-label="Visit Arnau's personal website, opens in a new tab"
             className="footer-link"
           >
             <span className="
@@ -85,31 +86,27 @@ export default function Footer() {
               </svg>
             </span>
 
-            <span className="min-w-0 flex-1">
-              <span className="
-                block truncate text-xs font-bold
-                text-[var(--text-primary)]
-              ">
-                Website
-              </span>
-              <span className="
-                block truncate text-[10px]
-                text-[var(--text-muted)]
-              ">
-                Explore my work
-              </span>
+            <span className="
+              min-w-0 flex-1 truncate
+              text-xs font-bold text-[var(--text-primary)]
+            ">
+              My Website
             </span>
 
-            <span className="text-xs text-[var(--text-muted)]">
+            <span
+              className="shrink-0 text-xs text-[var(--text-muted)]"
+              aria-hidden="true"
+            >
               ↗
             </span>
           </a>
 
+          {/* LinkedIn */}
           <a
             href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Visit Arnau's LinkedIn, opens in a new tab"
+            aria-label="Visit Arnau's LinkedIn profile, opens in a new tab"
             className="footer-link"
           >
             <span className="
@@ -135,25 +132,21 @@ export default function Footer() {
               </svg>
             </span>
 
-            <span className="min-w-0 flex-1">
-              <span className="
-                block truncate text-xs font-bold
-                text-[var(--text-primary)]
-              ">
-                LinkedIn
-              </span>
-              <span className="
-                block truncate text-[10px]
-                text-[var(--text-muted)]
-              ">
-                Let's connect
-              </span>
+            <span className="
+              min-w-0 flex-1 truncate
+              text-xs font-bold text-[var(--text-primary)]
+            ">
+              LinkedIn
             </span>
 
-            <span className="text-xs text-[var(--text-muted)]">
+            <span
+              className="shrink-0 text-xs text-[var(--text-muted)]"
+              aria-hidden="true"
+            >
               ↗
             </span>
           </a>
+
         </div>
 
         {/* Creator signature and copyright */}
