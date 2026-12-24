@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { type Recipe } from '../types/recipe';
-import { scaleAmount } from '../utils/scaleAmount';
+import { useEffect, useState } from 'react';
+import { type Recipe } from '../../types/recipe';
+import { scaleAmount } from '../../utils/scaleAmount';
 
 interface RecipeCardProps {
   recipe: Recipe;
@@ -18,14 +18,12 @@ export default function RecipeCard({
   onBackToTop,
 }: RecipeCardProps) {
   const [batchSize, setBatchSize] = useState<number>(1);
-  const [prevExpanded, setPrevExpanded] = useState<boolean>(isExpanded);
 
-  if (isExpanded !== prevExpanded) {
-    setPrevExpanded(isExpanded);
+  useEffect(() => {
     if (!isExpanded) {
       setBatchSize(1);
     }
-  }
+  }, [isExpanded]);
 
   return (
     <div
