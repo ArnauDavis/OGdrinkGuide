@@ -1,3 +1,4 @@
+
 import { type ChangeEvent } from 'react';
 import { type ViewMode } from '../types/recipe';
 
@@ -130,7 +131,7 @@ export default function Navbar({
                   ? 'Search batch recipes'
                   : 'Search drink recipes'
               }
-              className="h-10 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-secondary)] py-1 pl-9 pr-8 text-sm text-[var(--text-primary)] shadow-sm placeholder:text-[var(--text-muted)] focus:border-[var(--accent-color)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-soft)] sm:text-xs"
+              className="h-10 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-secondary)] py-1 pl-9 pr-8 text-base text-[var(--text-primary)] shadow-sm placeholder:text-[var(--text-muted)] focus:border-[var(--accent-color)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-soft)] sm:text-sm"
             />
 
             {searchQuery && (
