@@ -44,16 +44,16 @@ export default function BatchesPage({
   const hasActiveFilters =
     selectedCategory !== 'All' || isReversed || searchQuery.trim().length > 0;
 
-  const handleResetFilters = () => {
+  const handleClearFilters = () => {
     setSelectedCategory('All');
     setIsReversed(false);
     onSearchChange('');
   };
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4 px-4 pb-10 pt-5">
+    <div className="mx-auto max-w-2xl space-y-4 px-4 pb-10 pt-6">
       {/* Category Filter Pills */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none no-scrollbar">
         {CATEGORIES.map((category) => {
           const isSelected = selectedCategory === category;
           return (
@@ -61,10 +61,10 @@ export default function BatchesPage({
               key={category}
               type="button"
               onClick={() => setSelectedCategory(category)}
-              className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition shadow-xs ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition ${
                 isSelected
-                  ? 'bg-[var(--accent-color)] text-[var(--accent-contrast)]'
-                  : 'border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:border-[var(--accent-color)] hover:text-[var(--text-primary)]'
+                  ? 'bg-[var(--accent-color)] text-[var(--accent-contrast)] shadow-xs'
+                  : 'border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:border-[var(--gold-color)] hover:text-[var(--text-primary)]'
               }`}
             >
               {category}
@@ -73,31 +73,50 @@ export default function BatchesPage({
         })}
       </div>
 
-      {/* Toolbar: Count, Reverse Order, Reset */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
-        <span className="font-medium">
-          Showing {filteredBatches.length} of {batches.length} batch recipes
-        </span>
+      {/* Toolbar matching CatalogToolbar */}
+      <div className="flex items-center justify-between gap-3 border-b border-[var(--border-color)] pb-3">
+        <p className="text-xs text-[var(--text-muted)]">
+          Showing{' '}
+          <span className="font-bold text-[var(--text-primary)]">
+            {filteredBatches.length}
+          </span>{' '}
+          of {batches.length} batch recipes
+        </p>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => setIsReversed((prev) => !prev)}
-            className="rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] px-2.5 py-1 font-semibold text-[var(--text-primary)] transition hover:border-[var(--accent-color)]"
+            aria-label={`Sort batch recipes ${isReversed ? 'A to Z' : 'Z to A'}`}
+            className="shrink-0 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-1 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--gold-color)]"
           >
-            {isReversed ? 'Order: Z → A' : 'Order: A → Z'}
+            {isReversed ? 'Z → A' : 'A → Z'}
           </button>
 
           {hasActiveFilters && (
             <button
               type="button"
-              onClick={handleResetFilters}
-              className="rounded-lg border border-[var(--border-color)] bg-[var(--bg-secondary)] px-2.5 py-1 font-semibold text-[var(--accent-color)] transition hover:border-[var(--accent-color)]"
+              onClick={handleClearFilters}
+              className="shrink-0 text-xs font-semibold text-[var(--accent-color)] hover:underline"
             >
-              Reset
+              Clear
             </button>
           )}
         </div>
+      </div>
+
+      <div
+        role="status"
+        className="flex items-start gap-2.5 rounded-xl border border-[var(--gold-color)]/45 bg-[var(--gold-soft)] px-3.5 py-2.5 text-xs text-[var(--text-primary)] shadow-2xs"
+      >
+        <span aria-hidden="true" className="mt-0.5 shrink-0 text-sm">
+          ⚠️
+        </span>
+        <p className="leading-relaxed">
+          <span className="font-serif font-bold">Under Development:</span>{' '}
+          Batch recipes are still being verified and may not yet be accurate.
+          Double-check current bar prep specs before mixing.
+        </p>
       </div>
 
       {/* Batch Cards */}
@@ -105,59 +124,67 @@ export default function BatchesPage({
         {filteredBatches.map((batch) => (
           <section
             key={batch.id}
-            className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4 shadow-sm"
+            className="overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] shadow-sm transition-all duration-200 hover:border-[var(--accent-color)]/50"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-color)] pb-2.5">
-              <div className="flex items-center gap-2">
-                <h2 className="font-serif text-base font-bold text-[var(--text-primary)]">
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--border-color)] px-4 py-3">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <h2 className="truncate font-serif text-base font-bold text-[var(--text-primary)]">
                   {batch.name}
                 </h2>
-                <span className="rounded-full border border-[var(--gold-color)]/50 bg-[var(--accent-soft)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--accent-color)]">
+                <span className="shrink-0 rounded border border-[var(--border-color)] bg-[var(--bg-secondary)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   {batch.category}
                 </span>
               </div>
 
               {batch.yieldLabel && (
-                <span className="rounded-md border border-[var(--border-color)] bg-[var(--bg-secondary)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                <span className="shrink-0 rounded border border-[var(--border-color)] bg-[var(--bg-secondary)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   {batch.yieldLabel}
                 </span>
               )}
             </div>
 
-            <ul className="mt-3 space-y-1.5">
-              {batch.ingredients.map((ing, idx) => (
-                <li
-                  key={`${batch.id}-${idx}`}
-                  className="flex items-center justify-between border-b border-[var(--border-color)]/60 py-1 text-xs last:border-b-0"
-                >
-                  <span className="font-medium text-[var(--text-primary)]">
-                    {ing.item}
-                  </span>
-                  <span className="font-mono font-semibold text-[var(--accent-color)]">
-                    {ing.amount}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <div className="space-y-3 bg-[var(--bg-secondary)]/50 px-4 py-3.5 text-sm">
+              <div>
+                <h3 className="mb-1.5 text-xs font-bold uppercase tracking-wider text-[var(--accent-color)]">
+                  Ingredients
+                </h3>
+                <ul className="grid grid-cols-1 gap-1 pl-1">
+                  {batch.ingredients.map((ing, idx) => (
+                    <li
+                      key={`${batch.id}-${idx}`}
+                      className="flex justify-between border-b border-[var(--border-color)]/60 py-1 text-xs last:border-b-0"
+                    >
+                      <span className="font-medium text-[var(--text-primary)]">
+                        {ing.item}
+                      </span>
+                      <span className="font-mono text-xs font-semibold text-[var(--accent-color)]">
+                        {ing.amount}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-            {batch.notes && (
-              <p className="mt-3 rounded-lg border border-[var(--gold-color)]/40 bg-[var(--gold-soft)] px-3 py-2 text-xs text-[var(--text-primary)]">
-                {batch.notes}
-              </p>
-            )}
+              {batch.notes && (
+                <div className="rounded-lg border border-[var(--gold-color)]/40 bg-[var(--gold-soft)] p-3 text-xs text-[var(--text-primary)]">
+                  <span className="font-serif font-bold">Bar Tip: </span>
+                  {batch.notes}
+                </div>
+              )}
+            </div>
           </section>
         ))}
 
         {filteredBatches.length === 0 && (
-          <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] py-10 text-center text-xs text-[var(--text-muted)]">
-            <p>No batch recipes match your current filter or search.</p>
+          <div className="py-12 text-center text-sm text-[var(--text-muted)]">
+            <p>No drinks or batches found matching your search.</p>
             {hasActiveFilters && (
               <button
                 type="button"
-                onClick={handleResetFilters}
-                className="mt-2 font-semibold text-[var(--accent-color)] hover:underline"
+                onClick={handleClearFilters}
+                className="mt-2 text-xs font-semibold text-[var(--accent-color)] hover:underline"
               >
-                Clear filters
+                Clear
               </button>
             )}
           </div>
