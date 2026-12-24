@@ -10,6 +10,7 @@ interface NavTab {
 const NAV_TABS: NavTab[] = [
   { id: 'catalog', label: 'Catalog', icon: '☷' },
   { id: 'batches', label: 'Batches', icon: '🫙' },
+  { id: 'procedures', label: 'Procedures', icon: '📋' },
   { id: 'quiz', label: 'Quiz Mode', icon: '✦' },
 ];
 

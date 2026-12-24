@@ -30,7 +30,45 @@ export interface BatchRecipe {
   notes?: string;
 }
 
-export type ViewMode = 'catalog' | 'quiz' | 'batches';
+export type DayOfWeek =
+  | 'Monday'
+  | 'Tuesday'
+  | 'Wednesday'
+  | 'Thursday'
+  | 'Friday'
+  | 'Saturday'
+  | 'Sunday';
+
+export interface PremixPrepItem {
+  name: string;
+  amount: string;
+  notes?: string;
+}
+
+export interface FruitPrepItem {
+  fruit: string;
+  amount: string;
+  cutStyle?: string;
+}
+
+export interface FrozenCasePullItem {
+  mixName: string;
+  cases: string;
+  notes?: string;
+}
+
+export interface DailyProcedurePlan {
+  day: DayOfWeek;
+  premixes: PremixPrepItem[];
+  fruitToCut: FruitPrepItem[];
+  frozenCasesToPull: FrozenCasePullItem[];
+  sideWork: {
+    am: string[];
+    pm: string[];
+  };
+}
+
+export type ViewMode = 'catalog' | 'quiz' | 'batches' | 'procedures';
 
 export type BatchCategory = 'Alcoholic' | 'Nonalcoholic';
 

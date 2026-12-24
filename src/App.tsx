@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import CatalogPage from './pages/CatalogPage';
 import BatchesPage from './pages/BatchesPage';
+import ProceduresPage from './pages/ProceduresPage';
 import QuizPage from './pages/QuizPage';
 
 export default function App() {
@@ -14,7 +15,7 @@ export default function App() {
 
   const handleViewChange = (view: ViewMode) => {
     setCurrentView(view);
-    if (view === 'quiz') {
+    if (view !== 'catalog' && view !== 'batches') {
       setSearchQuery('');
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -44,6 +45,7 @@ export default function App() {
             onSearchChange={setSearchQuery}
           />
         )}
+        {currentView === 'procedures' && <ProceduresPage />}
         {currentView === 'quiz' && (
           <QuizPage onBackToCatalog={() => handleViewChange('catalog')} />
         )}
