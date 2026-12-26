@@ -26,6 +26,7 @@ export interface BatchRecipe {
   name: string;
   category: BatchCategory;
   yieldLabel?: string;
+  shelfLifeDays: number;
   ingredients: BatchIngredient[];
   notes?: string;
 }
