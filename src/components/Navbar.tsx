@@ -52,7 +52,49 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
             paddingBottom: 'calc(0.625rem + env(safe-area-inset-bottom))',
           }}
         >
-          {/* Row 1: Branding + Navigation + Theme Toggle */}
+          {/* Row 1: Dedicated Search */}
+          {showSearch && (
+            <div className="relative w-full">
+              <span
+                className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm text-[var(--text-muted)]"
+                aria-hidden="true"
+              >
+                🔍
+              </span>
+
+              <input
+                type="search"
+                placeholder={
+                  currentView === 'batches'
+                    ? 'Search batches or ingredients...'
+                    : 'Search recipes or ingredients...'
+                }
+                value={searchQuery}
+                onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                  onSearchChange(e.target.value)
+                }
+                aria-label={
+                  currentView === 'batches'
+                    ? 'Search batch recipes'
+                    : 'Search drink recipes'
+                }
+                className="h-[52px] w-full touch-manipulation rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] py-2 pl-11 pr-12 text-base text-[var(--text-primary)] shadow-sm placeholder:text-[var(--text-muted)] focus:border-[var(--accent-color)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)]"
+              />
+
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => onSearchChange('')}
+                  aria-label="Clear search"
+                  className="absolute inset-y-0 right-0 flex min-h-12 min-w-12 touch-manipulation items-center justify-center rounded-r-xl text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-color)]"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+          )}
+
+          {/* Row 2: Branding + Navigation + Theme Toggle */}
           <div className="flex min-w-0 items-center justify-between gap-2">
 
             {/* Branding */}
@@ -208,47 +250,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
             </div>
           </div>
 
-          {/* Row 2: Dedicated Search */}
-          {showSearch && (
-            <div className="relative w-full">
-              <span
-                className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm text-[var(--text-muted)]"
-                aria-hidden="true"
-              >
-                🔍
-              </span>
 
-              <input
-                type="search"
-                placeholder={
-                  currentView === 'batches'
-                    ? 'Search batches or ingredients...'
-                    : 'Search recipes or ingredients...'
-                }
-                value={searchQuery}
-                onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                  onSearchChange(e.target.value)
-                }
-                aria-label={
-                  currentView === 'batches'
-                    ? 'Search batch recipes'
-                    : 'Search drink recipes'
-                }
-                className="h-[52px] w-full touch-manipulation rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] py-2 pl-11 pr-12 text-base text-[var(--text-primary)] shadow-sm placeholder:text-[var(--text-muted)] focus:border-[var(--accent-color)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)]"
-              />
-
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => onSearchChange('')}
-                  aria-label="Clear search"
-                  className="absolute inset-y-0 right-0 flex min-h-12 min-w-12 touch-manipulation items-center justify-center rounded-r-xl text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-color)]"
-                >
-                  ✕
-                </button>
-              )}
-            </div>
-          )}
         </div>
 
         {/* Tuscan Gold Accent */}
