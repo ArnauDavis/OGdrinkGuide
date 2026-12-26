@@ -1,3 +1,4 @@
+
 import { useMemo, useState } from 'react';
 import batchesData from '../data/batches';
 import type { BatchCategory, BatchRecipe } from '../types/recipe';
@@ -52,20 +53,29 @@ export default function BatchesPage({
 
   return (
     <div className="mx-auto max-w-2xl space-y-4 px-4 pb-10 pt-6">
-      {/* Category Filter Pills */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none no-scrollbar">
+      {/* Category Filter Pills - Matching Catalog */}
+      <div
+        className="flex gap-2 overflow-x-auto pb-2 pt-2"
+        aria-label="Filter batch recipes by category"
+      >
         {CATEGORIES.map((category) => {
           const isSelected = selectedCategory === category;
+
           return (
             <button
               key={category}
               type="button"
               onClick={() => setSelectedCategory(category)}
-              className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition ${
-                isSelected
-                  ? 'bg-[var(--accent-color)] text-[var(--accent-contrast)] shadow-xs'
-                  : 'border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:border-[var(--gold-color)] hover:text-[var(--text-primary)]'
-              }`}
+              aria-pressed={isSelected}
+              className={`
+                min-h-9 shrink-0 rounded-full border px-4 py-2
+                text-xs font-semibold transition-all
+                ${
+                  isSelected
+                    ? 'border-[var(--accent-color)] bg-[var(--accent-color)] text-[var(--accent-contrast)] shadow-sm'
+                    : 'border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:border-[var(--gold-color)] hover:text-[var(--text-primary)]'
+                }
+              `}
             >
               {category}
             </button>
@@ -105,6 +115,7 @@ export default function BatchesPage({
         </div>
       </div>
 
+      {/* Development Notice */}
       <div
         role="status"
         className="flex items-start gap-2.5 rounded-xl border border-[var(--gold-color)]/45 bg-[var(--gold-soft)] px-3.5 py-2.5 text-xs text-[var(--text-primary)] shadow-2xs"
