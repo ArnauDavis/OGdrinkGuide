@@ -36,7 +36,7 @@ export default function Navbar({
 
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--border-color)] bg-[var(--bg-card)]/95 shadow-sm backdrop-blur-xl transition-colors duration-200">
-      <div className="mx-auto max-w-5xl space-y-2 px-3 py-2 sm:px-6 sm:py-2.5">
+      <div className="mx-auto max-w-5xl flex flex-col gap-2.5 px-3 py-2.5 sm:px-6 sm:py-3">
 
         {/* Row 1: Branding + Navigation + Theme Toggle */}
         <div className="flex min-w-0 items-center justify-between gap-2">
@@ -92,9 +92,7 @@ export default function Navbar({
                       sm:h-11 sm:w-10
                       ${
                         isActive
-                          ? tab.id === 'quiz'
-                            ? 'border-[var(--accent-color)] bg-[var(--accent-color)] text-[var(--accent-contrast)] shadow-sm'
-                            : 'border-[var(--gold-color)]/50 bg-[var(--accent-soft)] text-[var(--accent-color)] shadow-sm'
+                          ? 'border-[var(--gold-color)]/50 bg-[var(--accent-soft)] text-[var(--accent-color)] shadow-sm'
                           : 'border-transparent text-[var(--text-muted)] hover:border-[var(--border-color)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-primary)]'
                       }
                     `}
@@ -133,9 +131,9 @@ export default function Navbar({
                           <path d="M9 4.5V3h6v1.5" />
                           <path d="M9 10h6" />
                           <path d="M9 14h6" />
-                          <path d="m8 10 0 0" />
-                          <path d="m8 14 0 0" />
                           <path d="M9 18h6" />
+                          <path d="m7 10 0 0" />
+                          <path d="m7 14 0 0" />
                         </>
                       )}
 
