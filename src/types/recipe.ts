@@ -69,7 +69,7 @@ export interface DailyProcedurePlan {
   };
 }
 
-export type ViewMode = 'catalog' | 'quiz' | 'batches' | 'procedures';
+export type ViewMode = 'catalog' | 'quiz' | 'batches' | 'procedures' | 'share';
 
 export type BatchCategory = 'Alcoholic' | 'Nonalcoholic';
 

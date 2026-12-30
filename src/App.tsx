@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import type { ViewMode } from './types/recipe';
 import { useTheme } from './hooks/useTheme';
@@ -7,6 +8,7 @@ import CatalogPage from './pages/CatalogPage';
 import BatchesPage from './pages/BatchesPage';
 import ProceduresPage from './pages/ProceduresPage';
 import QuizPage from './pages/QuizPage';
+import SharePage from './pages/SharePage';
 
 export default function App() {
   const { isDarkMode, toggleDarkMode } = useTheme(false);
@@ -15,9 +17,11 @@ export default function App() {
 
   const handleViewChange = (view: ViewMode) => {
     setCurrentView(view);
+
     if (view !== 'catalog' && view !== 'batches') {
       setSearchQuery('');
     }
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -39,16 +43,21 @@ export default function App() {
             onSearchChange={setSearchQuery}
           />
         )}
+
         {currentView === 'batches' && (
           <BatchesPage
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
           />
         )}
+
         {currentView === 'procedures' && <ProceduresPage />}
+
         {currentView === 'quiz' && (
           <QuizPage onBackToCatalog={() => handleViewChange('catalog')} />
         )}
+
+        {currentView === 'share' && <SharePage />}
       </main>
 
       <Footer />

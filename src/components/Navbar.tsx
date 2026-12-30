@@ -1,3 +1,4 @@
+
 import { type ChangeEvent } from 'react';
 import { type ViewMode } from '../types/recipe';
 
@@ -12,6 +13,7 @@ const NAV_TABS: NavTab[] = [
   { id: 'batches', label: 'Batches', icon: 'beaker' },
   { id: 'procedures', label: 'Procedures', icon: 'clipboard-list' },
   { id: 'quiz', label: 'Quiz Mode', icon: 'graduation-cap' },
+  { id: 'share', label: 'Share', icon: 'share-2' },
 ];
 
 interface NavbarProps {
@@ -142,6 +144,16 @@ export default function Navbar({
                           <path d="m2 10 10-5 10 5-10 5-10-5Z" />
                           <path d="M6 12v5c3.5 3 8.5 3 12 0v-5" />
                           <path d="M22 10v6" />
+                        </>
+                      )}
+
+                      {tab.icon === 'share-2' && (
+                        <>
+                          <circle cx="18" cy="5" r="3" />
+                          <circle cx="6" cy="12" r="3" />
+                          <circle cx="18" cy="19" r="3" />
+                          <path d="m8.7 10.7 6.6-4.4" />
+                          <path d="m8.7 13.3 6.6 4.4" />
                         </>
                       )}
                     </svg>
