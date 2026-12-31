@@ -26,24 +26,44 @@ export function useRecipeFilter({
   const [isDefaultOrder, setIsDefaultOrder] = useState<boolean>(true);
 
   const categories = useMemo(() => {
-    const uniqueNormalized = Array.from(
-      new Set(
-        recipes
-          .flatMap((r) =>
-            Array.isArray(r.category)
-              ? r.category
-              : r.category
-                ? [r.category]
-                : []
-          )
-          .filter((cat): cat is string => typeof cat === 'string')
-          .map((cat) => cat.trim().toLowerCase())
-          .filter(Boolean)
-      )
-    );
-
-    return ['All', ...uniqueNormalized.map(formatCategoryLabel)];
-  }, [recipes]);
+      const priorityOrder = [
+        'classics',
+        'margaritas',
+        'frozen / blended',
+        'cocktails',
+        'pitchers / sangria',
+      ];
+    
+      const uniqueFormatted = Array.from(
+        new Set(
+          recipes
+            .flatMap((r) =>
+              Array.isArray(r.category)
+                ? r.category
+                : r.category
+                  ? [r.category]
+                  : []
+            )
+            .filter((cat): cat is string => typeof cat === 'string')
+            .map((cat) => cat.trim().toLowerCase())
+            .filter(Boolean)
+        )
+      ).map(formatCategoryLabel);
+    
+      const withoutAll = uniqueFormatted.filter(
+        (cat) => cat.toLowerCase() !== 'all'
+      );
+    
+      const pinned = priorityOrder.flatMap((target) =>
+        withoutAll.filter((cat) => cat.toLowerCase() === target)
+      );
+    
+      const rest = withoutAll.filter(
+        (cat) => !priorityOrder.includes(cat.toLowerCase())
+      );
+    
+      return ['All', ...pinned, ...rest];
+    }, [recipes]);
 
   const filteredRecipes = useMemo(() => {
     const normalizedSelected = selectedCategory.trim().toLowerCase();

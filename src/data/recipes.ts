@@ -21,7 +21,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "italian-rum-punch",
     "name": "Italian Rum Punch",
-    "category": ["Cocktails"],
+    "category": ["Cocktails", "Classics"],
     "glass": "Specialty Glass",
     "method": "Spindle Mix",
     "ingredients": [
@@ -60,7 +60,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "sicilian-sunset",
     "name": "Sicilian Sunset",
-    "category": ["Cocktails"],
+    "category": ["Cocktails", "Classics"],
     "glass": "Specialty Glass",
     "method": "Shaken",
     "ingredients": [
@@ -101,7 +101,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "blue-capri",
     "name": "Blue Capri",
-    "category": ["Cocktails"],
+    "category": ["Cocktails", "Classics"],
     "glass": "Specialty Glass",
     "method": "Spindle Mix",
     "ingredients": [
@@ -141,7 +141,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "italian-margarita",
     "name": "Italian Margarita",
-    "category": ["Margaritas"],
+    "category": ["Margaritas", "Classics"],
     "glass": "Margarita Glass",
     "method": "Spindle Mix",
     "ingredients": [
@@ -220,7 +220,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "pineapple-coconut-margarita",
     "name": "Pineapple Coconut Margarita",
-    "category": ["Margaritas"],
+    "category": ["Margaritas", "Classics"],
     "glass": "Margarita Glass",
     "method": "Spindle Mix",
     "ingredients": [
@@ -265,7 +265,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "spiked-strawberry-lemonade",
     "name": "Spiked Strawberry Lemonade",
-    "category": ["Cocktails"],
+    "category": ["Cocktails", "Classics"],
     "glass": "Collins Glass",
     "method": "Spindle Mix",
     "ingredients": [
@@ -305,7 +305,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "strawberry-limoncello",
     "name": "Strawberry Limoncello",
-    "category": ["Margaritas"],
+    "category": ["Margaritas", "Classics"],
     "glass": "Margarita Glass",
     "method": "Shaken",
     "ingredients": [
@@ -349,7 +349,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "frozen-strawberry-mango-margarita",
     "name": "Frozen Strawberry Mango Margarita",
-    "category": ["Frozen / Blended", "Margaritas"],
+    "category": ["Frozen / Blended", "Margaritas", "Classics"],
     "glass": "Margarita Glass",
     "method": "Blended",
     "ingredients": [
@@ -718,7 +718,7 @@ const unsortedRecipes: Recipe[] = [
   {
     "id": "pina-colada",
     "name": "Pina Colada",
-    "category": ["Frozen / Blended"],
+    "category": ["Frozen / Blended", "Classics"],
     "glass": "Specialty Glass",
     "method": "Blended",
     "ingredients": [
